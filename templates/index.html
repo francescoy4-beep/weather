@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>오늘 날씨 검색</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="search-panel">
+        <div>
+          <p class="eyebrow">Open-Meteo Weather</p>
+          <h1>오늘 날씨 검색</h1>
+        </div>
+
+        <form method="post" class="search-form">
+          <label for="location">위치</label>
+          <div class="search-row">
+            <input
+              id="location"
+              name="location"
+              type="search"
+              value="{{ query }}"
+              placeholder="예: 서울, 부산, New York"
+              autocomplete="off"
+            >
+            <button type="submit">검색</button>
+          </div>
+        </form>
+
+        {% if error %}
+          <p class="error-message">{{ error }}</p>
+        {% endif %}
+      </section>
+
+      {% if location and chart %}
+        <section class="result-header">
+          <div>
+            <p class="eyebrow">검색 결과</p>
+            <h2>
+              {{ location.name }}
+              {% if location.admin1 %}<span>{{ location.admin1 }}</span>{% endif %}
+              {% if location.country %}<span>{{ location.country }}</span>{% endif %}
+            </h2>
+          </div>
+          <dl>
+            <div>
+              <dt>위도</dt>
+              <dd>{{ "%.4f"|format(location.latitude) }}</dd>
+            </div>
+            <div>
+              <dt>경도</dt>
+              <dd>{{ "%.4f"|format(location.longitude) }}</dd>
+            </div>
+            <div>
+              <dt>시간대</dt>
+              <dd>{{ location.timezone }}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="chart-section" aria-label="오늘 시간별 기온 그래프">
+          <img src="data:image/png;base64,{{ chart }}" alt="오늘 시간별 기온 그래프">
+        </section>
+
+        <section class="table-section">
+          <div class="table-header">
+            <h2>시간별 날씨</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>시간</th>
+                  <th>날씨</th>
+                  <th>기온</th>
+                  <th>습도</th>
+                  <th>강수확률</th>
+                  <th>풍속</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in rows %}
+                  <tr>
+                    <td>{{ row.time }}</td>
+                    <td>{{ row.weather }}</td>
+                    <td>{{ row.temperature }}°C</td>
+                    <td>{{ row.humidity }}%</td>
+                    <td>{{ row.rain_probability }}%</td>
+                    <td>{{ row.wind_speed }}km/h</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>

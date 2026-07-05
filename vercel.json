@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{today_temperature.png,plot_today_temperature.py,static/**,**/__pycache__/**,**/*.pyc}"
+    }
+  }
+}
